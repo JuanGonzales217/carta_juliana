@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Libro de Agradecimiento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(to bottom, #0c1325, #1b2747);
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ❄️ Copos de nieve */
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: white;
+      font-size: 20px;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0.6; }
+    }
+
+    .book {
+      width: 90vw;   /* ocupa el 90% del ancho de la pantalla */
+      height: 85vh;  /* ocupa el 85% del alto de la pantalla */
+      position: relative;
+      overflow: hidden;
+      border: 4px solid #d4af37;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      background: #fff9f4;
+      padding: 30px;
+      box-sizing: border-box;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.6s ease;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 6vw; /* tamaño responsivo */
+      color: #e74c3c;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 3vw;
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1vw;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 2vw;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Botones dentro de la carta */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .controls button {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 2vw; /* tamaño responsivo */
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .controls button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .controls button:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .controls button::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      50% { left: 0%; }
+      100% { left: 100%; }
+    }
+
+    /* Responsivo para móviles */
+    @media (max-width: 768px) {
+      h1 { font-size: 8vw; }
+      h2 { font-size: 5vw; }
+      h3 { font-size: 4vw; }
+      p  { font-size: 4vw; }
+      .controls button { font-size: 4vw; padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ❄️ Copos de nieve -->
+<div class="snowflake" style="left:10%; animation-duration:8s;">❄️</div>
+<div class="snowflake" style="left:30%; animation-duration:10s;">❄️</div>
+<div class="snowflake" style="left:50%; animation-duration:12s;">❄️</div>
+<div class="snowflake" style="left:70%; animation-duration:9s;">❄️</div>
+<div class="snowflake" style="left:90%; animation-duration:11s;">❄️</div>
+
+<!-- 🎶 Música navideña -->
+<audio id="musica" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/16/audio_5f6b6c3f4e.mp3?filename=christmas-jazz-hip-hop-126689.mp3" type="audio/mp3">
+</audio>
+
+<div class="book">
+  <div class="page active" id="page1">
+    <h1>Mi Libro de Agradecimiento</h1>
+    <h2>De: Juan</h2>
+    <h2>Para: Juliana Giraldo</h2>
+    <h3>Hana Keranai</h3>
+  </div>
+
+  <div class="page" id="page2">
+    <h2>Mi persona favorita</h2>
+    <p>
+      Desde que llegaste a mi vida, todo ha tenido sentido, incluso en los peores momentos.
+Quiero que sepas que siempre serás mi persona favorita.
+Eres una de las personas más increíbles que he conocido en mi vida; eres alguien que, cuando te veo, me hace feliz.
+Eres la persona con la que puedo ser yo mismo, la más especial, mi mejor persona, y siempre lo serás.
+Gracias por enseñarme la importancia de la vida y gracias por siempre estar ahí para mí.
+Gracias por todas las veces que me diste de comer. ¡Qué comida más nítida jejeje…!
+    </p>
+  </div>
+
+  <div class="page" id="page3">
+    <h2>Lo que admiro de ti</h2>
+    <p>
+Eres una persona increíble, y hay muchas cosas que admiro de ti:
+admiro tu forma de escuchar, admiro tu manera de ser, admiro cómo me cuidas sin decir nada.
+Admiro tantas cosas de ti que, si las dijera todas, no me alcanzarían las palabras.
+
+Y recuerda que siempre voy a estar para ti cuando me necesites, no importa lo que pase.
+Tienes un espacio en mi vida, pase lo que pase, y quiero que nuestra amistad dure para siempre, porque nunca podría olvidarte: tu forma de querer no se encuentra en cualquier lado.
+
+Tengo mucho más que decirte, pero lo dejo hasta aquí porque se me acaba la carta 😁.
+Gracias por existir en mi vida, y recuerda que te quiero mucho ❤️.    </p>
+  </div>
+
+  <div class="page" id="page4">
+    <h2>Recuerdos juntos 🎄</h2>
+    <p>Algunos momentos que siempre llevaré conmigo:</p>
+    
+
+    <!-- Video incrustado de YouTube -->
+    <div style="margin-top:20px; text-align:center;">
+  <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tomas.arebalo.pin/video/7577808543374462215" data-video-id="7577808543374462215" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@tomas.arebalo.pin" href="https://www.tiktok.com/@tomas.arebalo.pin?refer=embed">@tomas.arebalo.pin</a> <p></p> <a target="_blank" title="♬ like - ALEX" href="https://www.tiktok.com/music/like-7429545918214130437?refer=embed">♬ like - ALEX</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+</div>
+  </div>
+
+  <div class="page" id="page5">
+    <h2>Con cariño</h2>
+    <p>
+      Te quiero mucho y agradezco cada instante que compartimos.  
+      ¡Feliz Navidad y que el próximo año sea mejor! 
+    </p>
+  </div>
+
+  <!-- Botones dentro de la carta -->
+  <div class="controls">
+    <button onclick="prevPage()">⬅️ Atrás</button>
+    <button onclick="nextPage()">➡️ Siguiente página</button>
+    <button class="descarga" onclick="window.print()">🎁 Guardar mi regalo</button>
+  </div>
+</div>
+
+
+
+<script>
+let current = 1;
+const total = 5;
+
+function showPage(n) {
+  for (let i = 1; i <= total; i++) {
+    document.getElementById('page' + i).classList.remove('active');
+  }
+  document.getElementById('page' + n).classList.add('active');
+}
+
+function nextPage() {
+  if (current < total) {
+    current++;
+    showPage(current);
+  }
+}
+
+function prevPage() {
+  if (current > 1) {
+    current--;
+    showPage(current);
+  }
+}
+</script>
+
+</body>
+</html>
